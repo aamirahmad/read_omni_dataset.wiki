@@ -45,10 +45,12 @@ format or rosbags format)
 
 Raw format: http://datasets.isr.ist.utl.pt/lrmdataset/4_Robots_DataSet/rawdata/
 In here, you will find the following files:
-1. Robots_Images_and_Odometry.tar.gz
-2. GroundTruth_Images.tar.gz
-3. How_To_Use.txt
-4. thanks.txt
+
+1. Robots_Images_and_Odometry.tar.gz\\
+2. GroundTruth_Images.tar.gz\\
+3. How_To_Use.txt\\
+4. thanks.txt\\
+
 The file names above are self-explanatory. Currently, in the raw dataset you will only find the raw images and odometry. As mentioned in the previous section, the extracted robot-frame measurement data of the orange ball and the landmarks are not present in the raw format of the dataset. However, they are present in the rosbags format as explained further. In case you really require this secondary measurements in raw format, please feel free to email me directly.
 
 Please use any decompression and file extraction software available of unix-like systems or perhaps Windows (Not tested, though)
