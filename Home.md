@@ -179,9 +179,13 @@ How to use the read_omni_dataset package with the omni-dataset
 Step-wise instructions
 
 Step 0. Make sure that you have ros (indigo or hydro) installed.
+
 Step 1. Make sure you have all the dataset files downloaded.
+
 Step 2. Make sure you downloaded the latest version of the read_omni_dataset rospackage and have compiled it (basically putting it in your catkin_ws/src folder, currectly setting up the source path and doing catkin make). 
+
 Step 3. Note that you can choose to run one or more bag files (corresponding to each one of the robot) at a time, depending on how many robots you want to use in your application. Meaning, if you want to use a single robot say OMNI4, you can simply run the bag file corresponding to OMNI4. Or else, if you want to use all four robots, play simultaneously all 4 bag files. In the instructions further on, we choose a case where all 4 robots are supposed to be used.
+
 Step 4. In the first terminal screen execute roscore.
 
 > roscore
