@@ -64,7 +64,7 @@ In here, you will find the following files:
 
 We will now explain each of the above three files.
 
-1. four_msl_robots_dataset.tar.xz
+File 1. four_msl_robots_dataset.tar.xz
 To decompress and extract, use the following command:
 
 >tar xf four_msl_robots_dataset.tar.xz
@@ -114,7 +114,7 @@ An example output of rosbag info on one of these bags is as follows.
 
 Other rosbags have similar contents. Please note here that the ros message type "LRMLandmarksData" and "BallData" are custom-made and in fact provided by the package read_omni_dataset. You can either copy these message files from the msg folder of the read_omni_dataset ros package and use them in your own custom packages or simply use them within this package. Remember that the path to custom messages (here it is socrobdata_to_rosbags/) is irrelevant.
 
-2. four_robot_experiment_GT.bag
+File 2. four_robot_experiment_GT.bag
 
 Output of rosbag info on this bag is as follows.
 
@@ -163,9 +163,9 @@ The message type LRMGTData has the following contents:
 
 > geometry_msgs/PoseWithCovariance poseOMNI5
 
-Almost all of the above contents are named in a self-explanatory way. "RightFilename" refers to the image file name from the riht-camera of the stereo-vision ground truth system's camera. Similarly, the left filename. This filename is provided to look up for the image file in the folder named "Right" which can be obtained by extracting the third archive (see point 3 below). The image file can then be used in many ways, for example, to overlay the GT values of thhe robot position/ball position on to the images from the right camera.
+Almost all of the above contents are named in a self-explanatory way. "RightFilename" refers to the image file name from the right-camera of the stereo-vision ground truth system's camera. Similarly, the left filename. This filename is provided to look up for the image file in the folder named "Right" which can be obtained by extracting the third archive (see point 3 below). The image file can then be used in many ways, for example, to overlay the GT values of thhe robot position/ball position on to the images from the right camera.
 
-3. Right.tar.xz
+File 3. Right.tar.xz
 
 To decompress and extract, use the following command:
 
@@ -178,23 +178,23 @@ How to use the read_omni_dataset package with the omni-dataset
 ==================================
 Step-wise instructions
 
-0. Make sure that you have ros (indigo or hydro) installed.
-1. Make sure you have all the dataset files downloaded.
-2. Make sure you downloaded the latest version of the read_omni_dataset rospackage and have compiled it (basically putting it in your catkin_ws/src folder, currectly setting up the source path and doing catkin make). 
-3. Note that you can choose to run one or more bag files (corresponding to each one of the robot) at a time, depending on how many robots you want to use in your application. Meaning, if you want to use a single robot say OMNI4, you can simply run the bag file corresponding to OMNI4. Or else, if you want to use all four robots, play simultaneously all 4 bag files. In the instructions further on, we choose a case where all 4 robots are supposed to be used.
-4. In the first terminal screen execute roscore.
+Step 0. Make sure that you have ros (indigo or hydro) installed.
+Step 1. Make sure you have all the dataset files downloaded.
+Step 2. Make sure you downloaded the latest version of the read_omni_dataset rospackage and have compiled it (basically putting it in your catkin_ws/src folder, currectly setting up the source path and doing catkin make). 
+Step 3. Note that you can choose to run one or more bag files (corresponding to each one of the robot) at a time, depending on how many robots you want to use in your application. Meaning, if you want to use a single robot say OMNI4, you can simply run the bag file corresponding to OMNI4. Or else, if you want to use all four robots, play simultaneously all 4 bag files. In the instructions further on, we choose a case where all 4 robots are supposed to be used.
+Step 4. In the first terminal screen execute roscore.
 
 > roscore
 
-5. In a second terminal screen execute the bags
+Step 5. In a second terminal screen execute the bags
 
 > rosbag play -l /path-to-datasetDirectory/OMNI1_odomballLandmarks.bag /path-to-datasetDirectory/OMNI3_odomballLandmarks.bag /path-to-datasetDirectory/OMNI4_odomballLandmarks.bag /path-to-datasetDirectory/OMNI5_odomballLandmarks.bag /path-to-datasetDirectory/four_robot_experiment_GT.bag 
 
-6. In a third terminal screen execute the following command
+Step 6. In a third terminal screen execute the following command
 
 > rosrun read_omni_dataset read_omni_dataset
 
-If everything went fine, you will see a huge stream of rosouts (a lot of messages outputted onto the terminal). An example extract of those outputs is given below:
+Step 7. If everything went fine, you will see a huge stream of rosouts (a lot of messages outputted onto the terminal). An example extract of those outputs is given below:
 
 > [ WARN] [1417774021.789838378]:  got landmark data from teammate robot (ID=4)
 
