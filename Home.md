@@ -1,5 +1,5 @@
 ==================================
-What is the omni-dataset? 
+What are the contents of omni-dataset? 
 ==================================
 
 The omni-dataset is a collection of time-stamped sensor data acquired from four omni-directional soccer robots. These four robots (and one more robot, not present in this dataset), called OMNI and named as OMNI1--OMNI5,  formed the SocRob Middle Sized League (MSL) team which participated in the RoboCup and national MSL championships from the years 1999 to 2013. Please note that the dataset also consists of ground truth data, acquired from an external stereo vision system.
@@ -46,10 +46,10 @@ format or rosbags format)
 Raw format: http://datasets.isr.ist.utl.pt/lrmdataset/4_Robots_DataSet/rawdata/
 In here, you will find the following files:
 
-1. Robots_Images_and_Odometry.tar.gz\
-2. GroundTruth_Images.tar.gz\
-3. How_To_Use.txt\
-4. thanks.txt\
+1. Robots_Images_and_Odometry.tar.gz
+2. GroundTruth_Images.tar.gz
+3. How_To_Use.txt
+4. thanks.txt
 
 The file names above are self-explanatory. Currently, in the raw dataset you will only find the raw images and odometry. As mentioned in the previous section, the extracted robot-frame measurement data of the orange ball and the landmarks are not present in the raw format of the dataset. However, they are present in the rosbags format as explained further. In case you really require this secondary measurements in raw format, please feel free to email me directly.
 
@@ -58,15 +58,16 @@ Please use any decompression and file extraction software available of unix-like
 Rosbags format: http://datasets.isr.ist.utl.pt/lrmdataset/4_Robots_DataSet/rosbags/
 In here, you will find the following files:
 
-1. four_msl_robots_dataset.tar.xz\
-2. four_robot_experiment_GT.bag\
-3. Right.tar.xz\
+1. four_msl_robots_dataset.tar.xz
+2. four_robot_experiment_GT.bag
+3. Right.tar.xz
+
 We will now explain each of the above three files.
 
-1. four_msl_robots_dataset.tar.xz\
+1. four_msl_robots_dataset.tar.xz
 To decompress and extract, use the following command:
 
-tar xf four_msl_robots_dataset.tar.xz
+>tar xf four_msl_robots_dataset.tar.xz
 
 After extraction, you will find the following four rosbags, one for each robot:
 
@@ -102,19 +103,19 @@ An example output of rosbag info on one of these bags is as follows.
 
 >              socrobdata_to_rosbags/LRMLandmarksData [1f23ef47c0a1f8ac7b3dc813240ff7b0]
 
-> topics:      omni1/devices/topcam/image_raw   12271 msgs    : sensor_msgs/Image        
-             
+
+> topics:      omni1/devices/topcam/image_raw   12271 msgs    : sensor_msgs/Image          
+           
 >              omni1/landmarkspositions         12271 msgs    : socrobdata_to_rosbags/LRMLandmarksData
 
->              omni1/odometry                   15530 msgs    : nav_msgs/Odometry          
-           
+>              omni1/odometry                   15530 msgs    : nav_msgs/Odometry              
+      
 >              omni1/orangeball3Dposition       12270 msgs    : socrobdata_to_rosbags/BallData
-
-
 
 Other rosbags have similar contents. Please note here that the ros message type "LRMLandmarksData" and "BallData" are custom-made and in fact provided by the package read_omni_dataset. You can either copy these message files from the msg folder of the read_omni_dataset ros package and use them in your own custom packages or simply use them within this package. Remember that the path to custom messages (here it is socrobdata_to_rosbags/) is irrelevant.
 
-2. four_robot_experiment_GT.bag\
+2. four_robot_experiment_GT.bag
+
 Output of rosbag info on this bag is as follows.
 
 > path:        /home/aamir/DataSet_Lisbon/GT_Images/4_Robot_Exp/4_Robot_Experiment_GT.bag
@@ -164,10 +165,11 @@ The message type LRMGTData has the following contents:
 
 Almost all of the above contents are named in a self-explanatory way. "RightFilename" refers to the image file name from the riht-camera of the stereo-vision ground truth system's camera. Similarly, the left filename. This filename is provided to look up for the image file in the folder named "Right" which can be obtained by extracting the third archive (see point 3 below). The image file can then be used in many ways, for example, to overlay the GT values of thhe robot position/ball position on to the images from the right camera.
 
-3. Right.tar.xz\
+3. Right.tar.xz
+
 To decompress and extract, use the following command:
 
-tar xf Right.tar.xz
+>tar xf Right.tar.xz
 
 After extraction, you will find the folder "Right" which has the images from the right-side camera of the stereo vision ground truth system. See point 2 above on how to use it. 
 
@@ -175,11 +177,12 @@ After extraction, you will find the folder "Right" which has the images from the
 How to use the read_omni_dataset package with the omni-dataset
 ==================================
 Step-wise instructions
-0. Make sure that you have ros (indigo or hydro) installed.\
-1. Make sure you have all the dataset files downloaded.\
-2. Make sure you downloaded the latest version of the read_omni_dataset rospackage and have compiled it (basically putting it in your catkin_ws/src folder, currectly setting up the source path and doing catkin make). \
-3. Note that you can choose to run one or more bag files (corresponding to each one of the robot) at a time, depending on how many robots you want to use in your application. Meaning, if you want to use a single robot say OMNI4, you can simply run the bag file corresponding to OMNI4. Or else, if you want to use all four robots, play simultaneously all 4 bag files. In the instructions further on, we choose a case where all 4 robots are supposed to be used.\
-4. In the first terminal screen execute roscore.\
+
+0. Make sure that you have ros (indigo or hydro) installed.
+1. Make sure you have all the dataset files downloaded.
+2. Make sure you downloaded the latest version of the read_omni_dataset rospackage and have compiled it (basically putting it in your catkin_ws/src folder, currectly setting up the source path and doing catkin make). 
+3. Note that you can choose to run one or more bag files (corresponding to each one of the robot) at a time, depending on how many robots you want to use in your application. Meaning, if you want to use a single robot say OMNI4, you can simply run the bag file corresponding to OMNI4. Or else, if you want to use all four robots, play simultaneously all 4 bag files. In the instructions further on, we choose a case where all 4 robots are supposed to be used.
+4. In the first terminal screen execute roscore.
 
 > roscore
 
