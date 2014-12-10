@@ -159,6 +159,7 @@ The message type LRMGTData has the following contents:
 
 > geometry_msgs/PoseWithCovariance poseOMNI5</code>
 
+
 Almost all of the above contents are named in a self-explanatory way. "RightFilename" refers to the image file name from the right-camera of the stereo-vision ground truth system's camera. Similarly, the left filename. This filename is provided to look up for the image file in the folder named "Right" which can be obtained by extracting the third archive (see point 3 below). The image file can then be used in many ways, for example, to overlay the GT values of thhe robot position/ball position on to the images from the right camera.
 
 File 3. Right.tar.xz
