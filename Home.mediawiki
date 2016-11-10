@@ -161,7 +161,7 @@ Step 5. In a second terminal screen execute the bags
 
 Step 6. In a third terminal screen execute the following command
 
-* rosrun read_omni_dataset read_omni_dataset
+* rosrun read_omni_dataset read_omni_dataset_node
 
 Step 7. If everything went fine, you will see a huge stream of rosouts (a lot of messages outputted onto the terminal). An example extract of those outputs is given below:
 
