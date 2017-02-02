@@ -35,7 +35,6 @@ We also provide a nose profile of the range component of the orange ball observa
 
 Also note that a positive noise signifies that range measurements are made further than they actual range while a negative noise would mean the other way around.
    
-![OMNI1 bal measurements error profile of the range component](http://users.isr.ist.utl.pt/~aahmad/omni_ball_noise_profiles/Ball_observation_sensor_profile_omni_1.pdf)
 OMNI 1: <br />           
 mean = -0.13064 m  <br />         
 standard deviation = 0.280005 m 
