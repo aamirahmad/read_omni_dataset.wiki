@@ -34,36 +34,25 @@ Note that the items enumerated above are less than all the measurement data that
 We also provide a nose profile of the range component of the orange ball observation measurements made by the robot. For this purpose, noise in the range measurement is calculated. This is done by calculating the actual range between a given robot and the orange ball using their GT measurements and then subtracting it from the range component of the orange ball observation measurements made by that robot at the same timestep. This mean and standard deviation of this noise in the range measurements over the whole dataset is calculated. Note that we cannot do this for the orientation component of the ball observation measurements because we do not have the orientation GT of the robots.
 
 Also note that a positive noise signifies that range measurements are made further than they actual range while a negative noise would mean the other way around.
+   
 
-OMNI 1
-
-mean = -0.13064m
-
+OMNI 1: <br />           
+mean = -0.13064 m  <br />         
 standard deviation = 0.280005 m 
 
 
-
-OMNI 3
-
-mean = -0.180772m
-
+OMNI 3:     <br />      
+mean = -0.180772 m   <br />     
 standard deviation = 0.693067 m 
 
 
-
-
-OMNI 4
-
-mean = -0.149344m
-
+OMNI 4: <br />            
+mean = -0.149344 m <br />      
 standard deviation = 0.321167 m 
 
 
-
-OMNI 5
-
-mean = -0.148937m
-
+OMNI 5: <br />       
+mean = -0.148937 m   <br />        
 standard deviation = 0.393446 m 
 
 
